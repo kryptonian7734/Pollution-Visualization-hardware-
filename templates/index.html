@@ -337,9 +337,49 @@
         background: rgba(0, 0, 0, 0.28);
         border-radius: 6px;
         padding: 0.6rem;
+        font-size: 0.82rem;
+        max-height: 300px;
+        overflow-y: auto;
+        border: 1px solid rgba(100, 255, 218, 0.15);
+        scroll-behavior: smooth;
+      }
+
+      /* Scrollbar styling */
+      .payload-preview::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .payload-preview::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 3px;
+      }
+
+      .payload-preview::-webkit-scrollbar-thumb {
+        background: rgba(100, 255, 218, 0.4);
+        border-radius: 3px;
+      }
+
+      .payload-preview::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 255, 218, 0.6);
+      }
+
+      .payload-entry {
+        background: rgba(10, 25, 47, 0.5);
+        border-left: 3px solid #64ffda;
+        padding: 0.5rem 0.6rem;
+        margin-bottom: 0.4rem;
+        border-radius: 4px;
         white-space: pre-wrap;
         word-break: break-word;
-        font-size: 0.82rem;
+        line-height: 1.3;
+      }
+
+      .payload-timestamp {
+        font-size: 0.7rem;
+        color: #9bc2e3;
+        margin-bottom: 0.2rem;
+        font-weight: 600;
+        display: block;
       }
 
       /* Button Styles */
@@ -418,6 +458,274 @@
         font-size: 1.2rem;
       }
 
+      /* Hazard Level Styles */
+      .hazard-section {
+        margin-top: 0.8rem;
+        padding: 0.8rem;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        border-left: 4px solid #64ffda;
+      }
+
+      .hazard-label {
+        font-size: 0.85rem;
+        color: #9bc2e3;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .hazard-bar {
+        width: 100%;
+        height: 24px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 0.6rem;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .hazard-bar-fill {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        transition: width 0.4s ease;
+      }
+
+      .hazard-level-text {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #dff6ff;
+        margin-bottom: 0.4rem;
+      }
+
+      .health-note {
+        background: rgba(100, 255, 218, 0.1);
+        border-left: 3px solid #64ffda;
+        padding: 0.6rem 0.8rem;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        line-height: 1.4;
+        color: #d5e7ff;
+      }
+
+      .pollutant-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+        font-size: 0.8rem;
+      }
+
+      .stat-item {
+        background: rgba(100, 255, 218, 0.08);
+        padding: 0.4rem;
+        border-radius: 4px;
+        border: 1px solid rgba(100, 255, 218, 0.15);
+      }
+
+      .stat-label {
+        color: #9bc2e3;
+        display: block;
+        margin-bottom: 0.2rem;
+        font-weight: 600;
+      }
+
+      .stat-value {
+        color: #64ffda;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      /* AQI Section */
+      .aqi-section {
+        background: linear-gradient(135deg, rgba(100, 255, 218, 0.1), rgba(100, 255, 218, 0.05));
+        border: 2px solid rgba(100, 255, 218, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .aqi-section h2 {
+        color: #64ffda;
+        margin-bottom: 1rem;
+        text-align: center;
+        font-size: 1.8rem;
+      }
+
+      .aqi-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .aqi-item {
+        background: rgba(10, 25, 47, 0.6);
+        border: 1px solid rgba(100, 255, 218, 0.2);
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .aqi-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .aqi-category {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .aqi-advice {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        color: #d5e7ff;
+      }
+
+      .aqi-scale {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+      }
+
+      .aqi-scale h3 {
+        margin-bottom: 1rem;
+        color: #9fe9d6;
+        text-align: center;
+      }
+
+      /* Horizontal Gradient Bar */
+      .aqi-horizontal-bar {
+        position: relative;
+        width: 100%;
+        height: 120px;
+        background: linear-gradient(to right, #00e400, #ffff00, #ff7e00, #ff0000, #8f3f97, #7e0023);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(100, 255, 218, 0.2);
+        margin-bottom: 1rem;
+      }
+
+      .aqi-horizontal-labels {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0.8rem;
+        pointer-events: none;
+      }
+
+      .aqi-horizontal-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-align: center;
+        flex: 1;
+      }
+
+      .aqi-legend-item {
+        padding: 0.8rem;
+        border-radius: 8px;
+        background: rgba(100, 255, 218, 0.1);
+        border-left: 4px solid;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .aqi-legend-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        background: rgba(100, 255, 218, 0.15);
+      }
+
+      .aqi-legend-item strong {
+        color: #64ffda;
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .aqi-legend-item.good {
+        border-left-color: #00e400;
+        background: linear-gradient(135deg, rgba(0, 228, 0, 0.1), rgba(100, 255, 218, 0.05));
+      }
+
+      .aqi-legend-item.good:hover {
+        border-left-color: #00ff00;
+        box-shadow: 0 6px 12px rgba(0, 228, 0, 0.2);
+      }
+
+      .aqi-legend-item.moderate {
+        border-left-color: #ffff00;
+        background: linear-gradient(135deg, rgba(255, 255, 0, 0.1), rgba(100, 255, 218, 0.05));
+      }
+
+      .aqi-legend-item.moderate:hover {
+        border-left-color: #ffff66;
+        box-shadow: 0 6px 12px rgba(255, 255, 0, 0.2);
+      }
+
+      .aqi-legend-item.unhealthy-sensitive {
+        border-left-color: #ff7e00;
+        background: linear-gradient(135deg, rgba(255, 126, 0, 0.1), rgba(100, 255, 218, 0.05));
+      }
+
+      .aqi-legend-item.unhealthy-sensitive:hover {
+        border-left-color: #ffaa44;
+        box-shadow: 0 6px 12px rgba(255, 126, 0, 0.2);
+      }
+
+      .aqi-legend-item.unhealthy {
+        border-left-color: #ff0000;
+        background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(100, 255, 218, 0.05));
+      }
+
+      .aqi-legend-item.unhealthy:hover {
+        border-left-color: #ff3333;
+        box-shadow: 0 6px 12px rgba(255, 0, 0, 0.2);
+      }
+
+      .aqi-legend-item.very-unhealthy {
+        border-left-color: #8f3f97;
+        background: linear-gradient(135deg, rgba(143, 63, 151, 0.1), rgba(100, 255, 218, 0.05));
+      }
+
+      .aqi-legend-item.very-unhealthy:hover {
+        border-left-color: #b366cc;
+        box-shadow: 0 6px 12px rgba(143, 63, 151, 0.2);
+      }
+
+      .aqi-legend-item.hazardous {
+        border-left-color: #7e0023;
+        background: linear-gradient(135deg, rgba(126, 0, 35, 0.1), rgba(100, 255, 218, 0.05));
+      }
+
+      .aqi-legend-item.hazardous:hover {
+        border-left-color: #cc0044;
+        box-shadow: 0 6px 12px rgba(126, 0, 35, 0.2);
+      }
+
       /* Download Button */
       .download-btn {
         display: inline-block;
@@ -438,32 +746,7 @@
         box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
       }
 
-      .legend-section {
-        position: fixed;
-        bottom: 140px;
-        /* slightly above About section */
-        left: 20px;
-        /* align to the left side */
-        background: rgba(10, 25, 47, 0.8);
-        padding: 1rem;
-        border-radius: 10px;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(100, 255, 218, 0.2);
-        max-width: 300px;
-        display: none;
-        transform: translateX(0);
-        transition: transform 0.3s ease;
-      }
 
-      .legend-section:hover {
-        transform: translateX(10px);
-      }
-
-      .legend-section img {
-        width: 100%;
-        border-radius: 8px;
-      }
 
       .site-footer {
         margin-top: auto;
@@ -754,37 +1037,19 @@
                 <select id="mqttQos">
                   <option
                     value="0"
-                    {%
-                    if
-                    mqtt_defaults.qos|string=""
-                    ="0"
-                    %}selected{%
-                    endif
-                    %}
+                    {% if mqtt_defaults.qos|string == "0" %}selected{% endif %}
                   >
                     QoS 0
                   </option>
                   <option
                     value="1"
-                    {%
-                    if
-                    mqtt_defaults.qos|string=""
-                    ="1"
-                    %}selected{%
-                    endif
-                    %}
+                    {% if mqtt_defaults.qos|string == "1" %}selected{% endif %}
                   >
                     QoS 1
                   </option>
                   <option
                     value="2"
-                    {%
-                    if
-                    mqtt_defaults.qos|string=""
-                    ="2"
-                    %}selected{%
-                    endif
-                    %}
+                    {% if mqtt_defaults.qos|string == "2" %}selected{% endif %}
                   >
                     QoS 2
                   </option>
@@ -870,11 +1135,6 @@
           </button>
         </div>
       </div>
-      <div class="legend-section" id="legendBox">
-        <h2>Legend</h2>
-        <img src="/static/images/legend.png" alt="Legend" />
-      </div>
-
       <footer class="site-footer">
         <div class="footer-group">
           <span class="footer-title">Project Contributors:</span>
@@ -918,6 +1178,10 @@
       }
 
       document.addEventListener("DOMContentLoaded", () => {
+        // Initialize default mode
+        switchMode('csv');
+        
+        // Sync input ranges
         syncInputs("setZoom", "setZoomVal");
         syncInputs("setRadius", "setRadiusVal");
         syncInputs("setBlur", "setBlurVal");
@@ -1010,7 +1274,15 @@
 
         if (data.error) {
           alert(data.error);
-          if (data.details) console.error("Details:", data.details);
+          if (data.details) {
+            console.error("Details:", data.details);
+            // Log each error individually
+            if (Array.isArray(data.details)) {
+              data.details.forEach((detail, idx) => {
+                console.error(`Error ${idx + 1}:`, detail.column, detail.error);
+              });
+            }
+          }
           return;
         }
 
@@ -1027,8 +1299,8 @@
         document.getElementById("inputArea").style.display = "none";
         stopMqttPolling();
         refreshBtn.classList.add("show");
-        document.getElementById("legendBox").style.display = "block";
 
+        // Display each heatmap with hazard info
         data.results.forEach((result) => {
           if (result.error) {
             alert(`Error for ${result.column}: ${result.error}`);
@@ -1051,6 +1323,71 @@
           iframe.style.boxShadow = "0 0 10px rgba(0, 0, 0, 0.3)";
           heatmapItem.appendChild(iframe);
 
+          // Add hazard level if stats available
+          if (result.stats) {
+            const hazardSection = document.createElement("div");
+            hazardSection.className = "hazard-section";
+
+            const hazardLabel = document.createElement("div");
+            hazardLabel.className = "hazard-label";
+            hazardLabel.textContent = "Hazard Assessment";
+            hazardSection.appendChild(hazardLabel);
+
+            const hazardLevelText = document.createElement("div");
+            hazardLevelText.className = "hazard-level-text";
+            hazardLevelText.textContent = `Level: ${result.stats.hazard_level || "N/A"}`;
+            hazardSection.appendChild(hazardLevelText);
+
+            // Hazard bar showing level
+            const hazardBar = document.createElement("div");
+            hazardBar.className = "hazard-bar";
+
+            const hazardBarFill = document.createElement("div");
+            hazardBarFill.className = "hazard-bar-fill";
+
+            const levelPercentage = getHazardPercentage(result.stats.hazard_level);
+            hazardBarFill.style.width = levelPercentage + "%";
+            hazardBarFill.style.backgroundColor = result.stats.hazard_color || "#888888";
+            hazardBarFill.textContent = result.stats.hazard_level || "N/A";
+
+            hazardBar.appendChild(hazardBarFill);
+            hazardSection.appendChild(hazardBar);
+
+            // Health note
+            if (result.stats.health_note) {
+              const healthNote = document.createElement("div");
+              healthNote.className = "health-note";
+              healthNote.textContent = "⚠️ " + result.stats.health_note;
+              hazardSection.appendChild(healthNote);
+            }
+
+            // Statistics
+            const stats = document.createElement("div");
+            stats.className = "pollutant-stats";
+
+            ["min", "max", "mean", "median"].forEach((statKey) => {
+              if (result.stats[statKey] !== undefined) {
+                const statItem = document.createElement("div");
+                statItem.className = "stat-item";
+
+                const label = document.createElement("span");
+                label.className = "stat-label";
+                label.textContent = statKey.toUpperCase();
+
+                const value = document.createElement("span");
+                value.className = "stat-value";
+                value.textContent = result.stats[statKey].toFixed(2);
+
+                statItem.appendChild(label);
+                statItem.appendChild(value);
+                stats.appendChild(statItem);
+              }
+            });
+
+            hazardSection.appendChild(stats);
+            heatmapItem.appendChild(hazardSection);
+          }
+
           const downloadBtn = document.createElement("a");
           downloadBtn.className = "download-btn";
 
@@ -1063,6 +1400,299 @@
           heatmapItem.appendChild(downloadBtn);
           mapContainer.appendChild(heatmapItem);
         });
+
+        // Display AQI information if available
+        if (data.aqi && data.aqi.aqi !== null) {
+          const aqiSection = document.createElement("div");
+          aqiSection.className = "aqi-section";
+
+          const aqiTitle = document.createElement("h2");
+          aqiTitle.textContent = "Air Quality Index (AQI)";
+          aqiSection.appendChild(aqiTitle);
+
+          const aqiCard = document.createElement("div");
+          aqiCard.className = "aqi-card";
+
+          const aqiItem = document.createElement("div");
+          aqiItem.className = "aqi-item";
+          aqiItem.style.borderLeft = `4px solid ${data.aqi.color}`;
+
+          const aqiValue = document.createElement("div");
+          aqiValue.className = "aqi-value";
+          aqiValue.style.color = data.aqi.color;
+          aqiValue.textContent = data.aqi.aqi;
+
+          const aqiCategory = document.createElement("div");
+          aqiCategory.className = "aqi-category";
+          aqiCategory.style.color = data.aqi.color;
+          aqiCategory.textContent = data.aqi.category;
+
+          const aqiAdvice = document.createElement("div");
+          aqiAdvice.className = "aqi-advice";
+          aqiAdvice.textContent = data.aqi.advice;
+
+          aqiItem.appendChild(aqiValue);
+          aqiItem.appendChild(aqiCategory);
+          aqiItem.appendChild(aqiAdvice);
+          aqiCard.appendChild(aqiItem);
+          aqiSection.appendChild(aqiCard);
+
+          // Add AQI scale reference
+          const aqiScale = document.createElement("div");
+          aqiScale.className = "aqi-scale";
+
+          const scaleTitle = document.createElement("h3");
+          scaleTitle.textContent = "AQI Scale Reference";
+          aqiScale.appendChild(scaleTitle);
+
+          const legend = document.createElement("div");
+          legend.className = "aqi-legend";
+
+          const aqiRanges = [
+            { label: "0-50", category: "Good", class: "good" },
+            { label: "51-100", category: "Moderate", class: "moderate" },
+            { label: "101-150", category: "Unhealthy for Sensitive Groups", class: "unhealthy-sensitive" },
+            { label: "151-200", category: "Unhealthy", class: "unhealthy" },
+            { label: "201-300", category: "Very Unhealthy", class: "very-unhealthy" },
+            { label: "301+", category: "Hazardous", class: "hazardous" },
+          ];
+
+          aqiRanges.forEach((range) => {
+            const item = document.createElement("div");
+            item.className = `aqi-legend-item ${range.class}`;
+            item.innerHTML = `<strong>${range.label}</strong><br/>${range.category}`;
+            legend.appendChild(item);
+          });
+
+          aqiScale.appendChild(legend);
+          aqiSection.appendChild(aqiScale);
+
+          mapContainer.appendChild(aqiSection);
+        } else {
+          // Show educational AQI information
+          displayAqiEducation(mapContainer);
+        }
+      }
+
+      function displayAqiEducation(container) {
+        const aqiSection = document.createElement("div");
+        aqiSection.className = "aqi-section";
+
+        const aqiTitle = document.createElement("h2");
+        aqiTitle.textContent = "About Air Quality Index (AQI)";
+        aqiSection.appendChild(aqiTitle);
+
+        // What is AQI
+        const whatSection = document.createElement("div");
+        whatSection.style.marginBottom = "1.5rem";
+        whatSection.style.padding = "1rem";
+        whatSection.style.background = "rgba(100, 255, 218, 0.08)";
+        whatSection.style.borderRadius = "8px";
+        whatSection.style.borderLeft = "4px solid #64ffda";
+
+        const whatTitle = document.createElement("h3");
+        whatTitle.textContent = "What is AQI?";
+        whatTitle.style.color = "#64ffda";
+        whatTitle.style.marginBottom = "0.6rem";
+        whatSection.appendChild(whatTitle);
+
+        const whatText = document.createElement("p");
+        whatText.textContent = "The Air Quality Index (AQI) is a standardized measurement that quantifies air quality based on pollutant concentrations in the atmosphere. It converts measurements of different pollutants into a single number on a 0-500+ scale, making it easy for the public to understand how clean or polluted the air is.";
+        whatText.style.lineHeight = "1.6";
+        whatText.style.color = "#d5e7ff";
+        whatText.style.marginBottom = "0.8rem";
+        whatSection.appendChild(whatText);
+
+        // Formula
+        const formulaSection = document.createElement("div");
+        formulaSection.style.marginBottom = "1.5rem";
+        formulaSection.style.padding = "1rem";
+        formulaSection.style.background = "rgba(100, 255, 218, 0.08)";
+        formulaSection.style.borderRadius = "8px";
+        formulaSection.style.borderLeft = "4px solid #64ffda";
+
+        const formulaTitle = document.createElement("h3");
+        formulaTitle.textContent = "AQI Formula (EPA Method)";
+        formulaTitle.style.color = "#64ffda";
+        formulaTitle.style.marginBottom = "0.6rem";
+        formulaSection.appendChild(formulaTitle);
+
+        const formulaText = document.createElement("div");
+        formulaText.style.fontFamily = "monospace";
+        formulaText.style.backgroundColor = "rgba(0, 0, 0, 0.3)";
+        formulaText.style.padding = "0.8rem";
+        formulaText.style.borderRadius = "4px";
+        formulaText.style.marginBottom = "0.8rem";
+        formulaText.style.color = "#64ffda";
+        formulaText.innerHTML = `
+          <div style="margin-bottom: 0.4rem;"><strong>AQI = [(I_HIGH - I_LOW) / (BP_HIGH - BP_LOW)] × (C - BP_LOW) + I_LOW</strong></div>
+          <div style="font-size: 0.85rem; color: #9bc2e3; margin-top: 0.8rem;">
+            <div>• C = Pollutant concentration</div>
+            <div>• BP_HIGH = Breakpoint ≥ C</div>
+            <div>• BP_LOW = Breakpoint ≤ C</div>
+            <div>• I_HIGH = AQI category high value</div>
+            <div>• I_LOW = AQI category low value</div>
+          </div>
+        `;
+        formulaSection.appendChild(formulaText);
+
+        // Key Pollutants
+        const pollutantsSection = document.createElement("div");
+        pollutantsSection.style.marginBottom = "1.5rem";
+        pollutantsSection.style.padding = "1rem";
+        pollutantsSection.style.background = "rgba(100, 255, 218, 0.08)";
+        pollutantsSection.style.borderRadius = "8px";
+        pollutantsSection.style.borderLeft = "4px solid #64ffda";
+
+        const pollutantsTitle = document.createElement("h3");
+        pollutantsTitle.textContent = "Key Pollutants Measured";
+        pollutantsTitle.style.color = "#64ffda";
+        pollutantsTitle.style.marginBottom = "0.6rem";
+        pollutantsSection.appendChild(pollutantsTitle);
+
+        const pollutantsList = document.createElement("ul");
+        pollutantsList.style.color = "#d5e7ff";
+        pollutantsList.style.lineHeight = "1.8";
+        const pollutants = [
+          "PM2.5 - Fine Particulate Matter (≤2.5 micrometers)",
+          "PM10 - Coarse Particulate Matter (≤10 micrometers)",
+          "O3 - Ground-level Ozone",
+          "NO2 - Nitrogen Dioxide",
+          "SO2 - Sulfur Dioxide",
+          "CO - Carbon Monoxide"
+        ];
+        pollutants.forEach((pollutant) => {
+          const li = document.createElement("li");
+          li.textContent = pollutant;
+          li.style.marginBottom = "0.4rem";
+          pollutantsList.appendChild(li);
+        });
+        pollutantsSection.appendChild(pollutantsList);
+
+        // Facts and Health Effects
+        const factsSection = document.createElement("div");
+        factsSection.style.padding = "1rem";
+        factsSection.style.background = "rgba(100, 255, 218, 0.08)";
+        factsSection.style.borderRadius = "8px";
+        factsSection.style.borderLeft = "4px solid #64ffda";
+
+        const factsTitle = document.createElement("h3");
+        factsTitle.textContent = "Important Facts & Health Effects";
+        factsTitle.style.color = "#64ffda";
+        factsTitle.style.marginBottom = "0.6rem";
+        factsSection.appendChild(factsTitle);
+
+        const facts = [
+          { icon: "📊", fact: "AQI values are calculated using a standardized 24-hour or 8-hour average, depending on the pollutant." },
+          { icon: "🏥", fact: "Sensitive groups include children, elderly, and those with respiratory or heart conditions." },
+          { icon: "⚠️", fact: "AQI is NOT additive - the final AQI is the highest category among all measured pollutants." },
+          { icon: "🌍", fact: "WHO guidelines recommend outdoor activity levels be adjusted based on AQI values." },
+          { icon: "📱", fact: "Different countries use slightly different AQI scales. EPA (USA), CAQI (Europe), and others exist." },
+          { icon: "💡", fact: "Regular monitoring helps city planners make decisions about pollution control and public health." }
+        ];
+
+        const factsList = document.createElement("div");
+        factsList.style.color = "#d5e7ff";
+        facts.forEach((item) => {
+          const factItem = document.createElement("div");
+          factItem.style.marginBottom = "0.8rem";
+          factItem.style.paddingLeft = "1.5rem";
+          factItem.style.position = "relative";
+          factItem.innerHTML = `
+            <span style="position: absolute; left: 0; font-size: 1.2rem;">${item.icon}</span>
+            <span>${item.fact}</span>
+          `;
+          factsList.appendChild(factItem);
+        });
+        factsSection.appendChild(factsList);
+
+        aqiSection.appendChild(whatSection);
+        aqiSection.appendChild(formulaSection);
+        aqiSection.appendChild(pollutantsSection);
+        aqiSection.appendChild(factsSection);
+
+        // Add AQI scale reference
+        const aqiScale = document.createElement("div");
+        aqiScale.className = "aqi-scale";
+        aqiScale.style.marginTop = "1.5rem";
+
+        const scaleTitle = document.createElement("h3");
+        scaleTitle.textContent = "Heatmap Quality Scale";
+        aqiScale.appendChild(scaleTitle);
+
+        // Create horizontal gradient bar
+        const horizontalBar = document.createElement("div");
+        horizontalBar.className = "aqi-horizontal-bar";
+
+        const horizontalLabels = document.createElement("div");
+        horizontalLabels.className = "aqi-horizontal-labels";
+
+        const scaleLabels = [
+          "Excellent",
+          "Good",
+          "Satisfactory",
+          "Average",
+          "Bad",
+          "Poor"
+        ];
+
+        scaleLabels.forEach((label) => {
+          const labelDiv = document.createElement("div");
+          labelDiv.className = "aqi-horizontal-label";
+          labelDiv.textContent = label;
+          horizontalLabels.appendChild(labelDiv);
+        });
+
+        horizontalBar.appendChild(horizontalLabels);
+        aqiScale.appendChild(horizontalBar);
+
+        // Add description below the scale
+        const scaleDescription = document.createElement("div");
+        scaleDescription.style.display = "grid";
+        scaleDescription.style.gridTemplateColumns = "1fr 1fr";
+        scaleDescription.style.gap = "0.8rem";
+
+        const leftDesc = document.createElement("div");
+        leftDesc.style.background = "rgba(0, 228, 0, 0.15)";
+        leftDesc.style.padding = "0.6rem";
+        leftDesc.style.borderRadius = "6px";
+        leftDesc.style.border = "1px solid rgba(0, 228, 0, 0.3)";
+        leftDesc.style.borderLeft = "3px solid #00e400";
+        leftDesc.innerHTML = `
+          <div style="color: #64ffda; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem;">Clean Air</div>
+          <div style="color: #d5e7ff; font-size: 0.8rem;">Excellent to Satisfactory air quality</div>
+        `;
+
+        const rightDesc = document.createElement("div");
+        rightDesc.style.background = "rgba(255, 0, 0, 0.15)";
+        rightDesc.style.padding = "0.6rem";
+        rightDesc.style.borderRadius = "6px";
+        rightDesc.style.border = "1px solid rgba(255, 0, 0, 0.3)";
+        rightDesc.style.borderLeft = "3px solid #ff0000";
+        rightDesc.innerHTML = `
+          <div style="color: #64ffda; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem;">Polluted Air</div>
+          <div style="color: #d5e7ff; font-size: 0.8rem;">Average to Poor air quality</div>
+        `;
+
+        scaleDescription.appendChild(leftDesc);
+        scaleDescription.appendChild(rightDesc);
+        aqiScale.appendChild(scaleDescription);
+        aqiSection.appendChild(aqiScale);
+
+        container.appendChild(aqiSection);
+      }
+
+      function getHazardPercentage(hazardLevel) {
+        const hazardMap = {
+          "Good": 20,
+          "Moderate": 40,
+          "Elevated": 60,
+          "Unhealthy for Sensitive Groups": 60,
+          "Unhealthy": 80,
+          "Very Unhealthy": 90,
+          "High": 80,
+        };
+        return hazardMap[hazardLevel] || 50;
       }
 
       // File upload handler
@@ -1157,9 +1787,21 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ settings: appSettings }),
         })
-          .then((r) => r.json())
-          .then((data) => renderResults(data))
-          .catch(() => alert("Unable to process MQTT data right now."))
+          .then((r) => {
+            if (!r.ok) {
+              console.error("HTTP Error:", r.status, r.statusText);
+              throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+            }
+            return r.json();
+          })
+          .then((data) => {
+            console.log("MQTT Process Response:", data);
+            renderResults(data);
+          })
+          .catch((error) => {
+            console.error("MQTT Process Error:", error);
+            alert(`Unable to process MQTT data: ${error.message}`);
+          })
           .finally(() => setLoader(false));
       }
 
@@ -1183,21 +1825,58 @@
             updateText("mKeepalive", data.keepalive);
             updateText("mLastAt", data.last_message_at);
             updateText("mLastError", data.last_error || "-", "-");
-            updateText("mLastPayload", data.last_payload_preview || "-", "-");
+            
+            // Display payload history
+            if (data.payload_history && data.payload_history.length > 0) {
+              displayPayloadHistory(data.payload_history);
+            } else {
+              updateText("mLastPayload", data.last_payload_preview || "-", "-");
+            }
           })
           .catch(() => {
             updateText("mLastError", "Unable to fetch MQTT status.");
           });
       }
 
-      // Refresh handler
+      function displayPayloadHistory(history) {
+        const container = document.getElementById("mLastPayload");
+        container.innerHTML = "";
+        
+        // Display entries in reverse order (most recent at the bottom, scrolled into view)
+        history.forEach((entry) => {
+          const entryDiv = document.createElement("div");
+          entryDiv.className = "payload-entry";
+          
+          const timestamp = document.createElement("span");
+          timestamp.className = "payload-timestamp";
+          timestamp.textContent = `[${entry.timestamp}]`;
+          
+          const payload = document.createElement("div");
+          payload.style.whiteSpace = "pre-wrap";
+          payload.style.wordBreak = "break-word";
+          payload.textContent = entry.payload;
+          
+          entryDiv.appendChild(timestamp);
+          entryDiv.appendChild(payload);
+          container.appendChild(entryDiv);
+        });
+        
+        // Auto-scroll to bottom
+        container.scrollTop = container.scrollHeight;
+      }
+
       function refreshPage() {
         const refreshBtn = document.getElementById("refreshBtn");
         setLoader(true, "Clearing files...");
 
         // Hide the refresh button immediately
         refreshBtn.classList.remove("show");
-        document.getElementById("legendBox").style.display = "none";
+        
+        // Only hide legendBox if it exists
+        const legendBox = document.getElementById("legendBox");
+        if (legendBox) {
+          legendBox.style.display = "none";
+        }
 
         fetch("/clear", { method: "POST" })
           .then((response) => response.json())

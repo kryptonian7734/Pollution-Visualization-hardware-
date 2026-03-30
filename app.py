@@ -60,6 +60,7 @@ mqtt_state = {
     "messages_received": 0,
     "last_message_at": None,
     "last_payload_preview": "",
+    "payload_history": [],  # Keep last 10 payloads
     "last_error": "",
     "started_at": None,
 }
@@ -95,6 +96,197 @@ def allowed_file(filename):
 
 def sanitize_column_name(column_name):
     return "".join(ch if ch.isalnum() or ch in ("_", "-", "(", ")") else "_" for ch in column_name).strip("_")
+
+
+def calculate_pollutant_stats(df, column_name):
+    """
+    Calculate statistics and hazard assessment for a pollutant column.
+    
+    Returns:
+        dict: Contains min, max, mean, median, and hazard_level information
+    """
+    values = df[column_name].dropna()
+    
+    if values.empty:
+        return {}
+    
+    stats = {
+        "min": float(values.min()),
+        "max": float(values.max()),
+        "mean": float(values.mean()),
+        "median": float(values.median()),
+    }
+    
+    # Normalize column name for hazard assessment
+    col_lower = column_name.lower().strip()
+    
+    # WHO/AQI Standards for hazard classification
+    if "pm2" in col_lower or "pm25" in col_lower:  # PM2.5 (µg/m³)
+        if stats["mean"] <= 12:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "Air quality is satisfactory and air pollution poses little or no risk."
+        elif stats["mean"] <= 35.4:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "Air quality is acceptable. However, there may be risk for some people, particularly those who are unusually sensitive to air pollution."
+        elif stats["mean"] <= 55.4:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "Members of sensitive groups (children, elderly, people with respiratory/heart conditions) may experience health effects."
+        elif stats["mean"] <= 150.4:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "Everyone may begin to experience health effects. Sensitive groups may experience more serious effects."
+        else:
+            stats["hazard_level"] = "Very Unhealthy"
+            stats["hazard_color"] = "#8f3f97"
+            stats["health_note"] = "Health alert: Everyone may experience serious health effects. Outdoor activities should be avoided."
+    
+    elif "pm10" in col_lower:  # PM10 (µg/m³)
+        if stats["mean"] <= 54:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "Air quality is satisfactory and air pollution poses little or no risk."
+        elif stats["mean"] <= 154:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "Air quality is acceptable. However, there may be risk for some people."
+        elif stats["mean"] <= 254:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "Sensitive groups may experience health effects."
+        elif stats["mean"] <= 354:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "Everyone may experience health effects."
+        else:
+            stats["hazard_level"] = "Very Unhealthy"
+            stats["hazard_color"] = "#8f3f97"
+            stats["health_note"] = "Health alert: Serious health effects. Avoid outdoor activities."
+    
+    elif col_lower in ("co", "carbon monoxide", "co_concentration"):  # CO (ppm)
+        if stats["mean"] <= 1:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "CO levels are safe. No health risk."
+        elif stats["mean"] <= 2:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "CO levels are slightly elevated. Sensitive groups should avoid prolonged exposure."
+        elif stats["mean"] <= 10:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "CO levels are concerning. Sensitive groups should minimize outdoor exposure."
+        else:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "CO levels are high. Avoid outdoor activities."
+    
+    elif col_lower in ("co2", "carbon dioxide", "co2_concentration"):  # CO2 (ppm)
+        if stats["mean"] <= 400:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "CO2 levels are normal (outdoor baseline)."
+        elif stats["mean"] <= 600:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "CO2 levels are slightly elevated but generally safe."
+        elif stats["mean"] <= 1000:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "CO2 levels indicate poor ventilation. Ensure adequate airflow."
+        else:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "CO2 levels are high, indicating poor air quality. Improve ventilation."
+    
+    elif col_lower in ("humidity", "humid", "relative_humidity", "humidity_%"):  # Humidity (%)
+        if 30 <= stats["mean"] <= 50:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "Humidity levels are optimal for comfort and health."
+        elif 50 < stats["mean"] <= 60:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "Humidity is slightly elevated. Adequate for comfort."
+        elif 60 < stats["mean"] <= 70:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "High humidity can promote mold growth and dust mites."
+        elif stats["mean"] > 70:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "Very high humidity can cause respiratory issues and mold growth."
+        elif stats["mean"] < 30:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "Low humidity can cause dry skin, respiratory irritation."
+        else:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "Humidity levels are within acceptable range."
+    
+    elif "no2" in col_lower or "nitrogen dioxide" in col_lower:  # NO2 (ppb)
+        if stats["mean"] <= 50:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "NO2 levels are safe."
+        elif stats["mean"] <= 100:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "NO2 levels are moderate. Sensitive groups should limit outdoor activity."
+        elif stats["mean"] <= 360:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "NO2 levels are concerning. Respiratory effects possible."
+        else:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "High NO2 levels. Avoid outdoor activities."
+    
+    elif "o3" in col_lower or "ozone" in col_lower:  # O3 (ppb)
+        if stats["mean"] <= 50:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "Ozone levels are safe."
+        elif stats["mean"] <= 100:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "Ozone levels are moderate. Sensitive groups should limit exercise."
+        elif stats["mean"] <= 168:
+            stats["hazard_level"] = "Unhealthy for Sensitive Groups"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "Ozone levels are concerning. Respiratory effects possible."
+        else:
+            stats["hazard_level"] = "Unhealthy"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "High ozone levels. Avoid outdoor activities."
+    
+    else:
+        # Default hazard assessment for unknown pollutants
+        min_val = stats["min"]
+        max_val = stats["max"]
+        mean_val = stats["mean"]
+        
+        if mean_val <= min_val + (max_val - min_val) * 0.25:
+            stats["hazard_level"] = "Good"
+            stats["hazard_color"] = "#00e400"
+            stats["health_note"] = "Pollutant levels are in the lower range."
+        elif mean_val <= min_val + (max_val - min_val) * 0.5:
+            stats["hazard_level"] = "Moderate"
+            stats["hazard_color"] = "#ffff00"
+            stats["health_note"] = "Pollutant levels are moderate."
+        elif mean_val <= min_val + (max_val - min_val) * 0.75:
+            stats["hazard_level"] = "Elevated"
+            stats["hazard_color"] = "#ff7e00"
+            stats["health_note"] = "Pollutant levels are elevated."
+        else:
+            stats["hazard_level"] = "High"
+            stats["hazard_color"] = "#ff0000"
+            stats["health_note"] = "Pollutant levels are high."
+    
+    return stats
 
 
 def save_mqtt_rows_to_csv():
@@ -247,6 +439,16 @@ def on_mqtt_message(client, userdata, msg):
     with mqtt_lock:
         mqtt_state["last_payload_preview"] = payload_text[:250]
         mqtt_state["last_message_at"] = datetime.utcnow().isoformat() + "Z"
+        
+        # Add to payload history (last 10)
+        payload_entry = {
+            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "payload": payload_text[:250]
+        }
+        mqtt_state["payload_history"].append(payload_entry)
+        if len(mqtt_state["payload_history"]) > 10:
+            mqtt_state["payload_history"].pop(0)
+        
         current_msgs = mqtt_state.get("messages_received")
         mqtt_state["messages_received"] = (current_msgs if isinstance(current_msgs, int) else 0) + 1
     if error:
@@ -343,6 +545,8 @@ def process_dataframe(df, settings=None):
         return None, "No pollutant data columns found (third column onward)", 400
 
     results = []
+    pollutants_stats = {}
+    
     for col in pollutant_columns:
         df[col] = pd.to_numeric(df[col], errors="coerce")
         if df[col].dropna().empty:
@@ -351,16 +555,18 @@ def process_dataframe(df, settings=None):
 
         safe_col = sanitize_column_name(col)
         
-        heatmap_html, error = create_heatmap(df.dropna(subset=[col]).copy(), col, settings)
+        heatmap_html, stats, error = create_heatmap(df.dropna(subset=[col]).copy(), col, settings)
 
         if heatmap_html is None:
             results.append({"column": col, "error": error})
         else:
-            results.append({"column": col, "map_html": heatmap_html})
+            pollutants_stats[col] = stats
+            results.append({"column": col, "map_html": heatmap_html, "stats": stats})
 
     successful = [r for r in results if "map_html" in r]
     if not successful:
         return {"error": "Failed to create any heatmaps", "details": results}, None, 500
+    
     return {"success": True, "results": results}, None, 200
 
 def create_heatmap(df, value_column, settings=None):
@@ -369,6 +575,9 @@ def create_heatmap(df, value_column, settings=None):
     
     Expects a DataFrame with validated 'Latitude', 'Longitude', and a pollutant column.
     The pollutant column is min-max scaled before generating the heat layer.
+    
+    Returns:
+        tuple: (map_html, stats, error)
     """
     if settings is None:
         settings = {}
@@ -378,20 +587,20 @@ def create_heatmap(df, value_column, settings=None):
 
         if not all(df["Latitude"].apply(lambda x: isinstance(x, (int, float)))):
             app.logger.error("Invalid Latitude data for %s", value_column)
-            return None, "Latitude contains non-numeric values"
+            return None, None, "Latitude contains non-numeric values"
         if not all(df["Longitude"].apply(lambda x: isinstance(x, (int, float)))):
             app.logger.error("Invalid Longitude data for %s", value_column)
-            return None, "Longitude contains non-numeric values"
+            return None, None, "Longitude contains non-numeric values"
         if not all(df[value_column].apply(lambda x: isinstance(x, (int, float)))):
             app.logger.error("Invalid data in column %s: non-numeric values", value_column)
-            return None, f"{value_column} contains non-numeric values"
+            return None, None, f"{value_column} contains non-numeric values"
 
         try:
             scaler = MinMaxScaler()
             df[f"{value_column}_normalized"] = scaler.fit_transform(df[[value_column]])
         except Exception as e:
             app.logger.error("Normalization failed for %s: %s", value_column, str(e))
-            return None, f"Normalization failed for {value_column}: {str(e)}"
+            return None, None, f"Normalization failed for {value_column}: {str(e)}"
 
         lat = df["Latitude"]
         lon = df["Longitude"]
@@ -403,14 +612,14 @@ def create_heatmap(df, value_column, settings=None):
             lon_center = lon.mean()
         except Exception as e:
             app.logger.error("Bounds calculation failed for %s: %s", value_column, str(e))
-            return None, f"Bounds calculation failed: {str(e)}"
+            return None, None, f"Bounds calculation failed: {str(e)}"
 
         # Allow single-axis movement (e.g., mostly same latitude on a straight path).
         # Only fail when both latitude and longitude are effectively identical.
         eps = 1e-4
         if min_lat == max_lat and min_lon == max_lon:
             app.logger.error("Invalid bounds for %s: identical coordinates", value_column)
-            return None, "All points have identical coordinates"
+            return None, None, "All points have identical coordinates"
         if min_lat == max_lat:
             min_lat -= eps
             max_lat += eps
@@ -438,7 +647,7 @@ def create_heatmap(df, value_column, settings=None):
             heatmap.fit_bounds([[min_lat, min_lon], [max_lat, max_lon]], padding=(50, 50))
         except Exception as e:
             app.logger.error("Fit bounds failed for %s: %s", value_column, str(e))
-            return None, f"Fit bounds failed: {str(e)}"
+            return None, None, f"Fit bounds failed: {str(e)}"
 
         heat_data = [[row["Latitude"], row["Longitude"], row[f"{value_column}_normalized"]] for _, row in df.iterrows()]
 
@@ -456,14 +665,18 @@ def create_heatmap(df, value_column, settings=None):
             
             # Extract HTML string directly
             map_html = heatmap.get_root().render()
-            return map_html, None
+            
+            # Calculate statistics
+            stats = calculate_pollutant_stats(df, value_column)
+            
+            return map_html, stats, None
         except Exception as e:
             app.logger.error("Heatmap creation failed for %s: %s", value_column, str(e))
-            return None, f"Heatmap creation failed for {value_column}: {str(e)}"
+            return None, None, f"Heatmap creation failed for {value_column}: {str(e)}"
 
     except Exception as e:
         app.logger.error("Unexpected error in heatmap creation for %s: %s", value_column, str(e))
-        return None, f"Unexpected error in heatmap creation for {value_column}: {str(e)}"
+        return None, None, f"Unexpected error in heatmap creation for {value_column}: {str(e)}"
 
 
 @app.route("/")
